@@ -1,0 +1,271 @@
+:root {
+  --butter: #FFD93B;
+  --lemon: #FFF1A8;
+  --mustard: #F5A800;
+  --cream: #FFFBE6;
+  --ink: #1F1600;
+  --radius-lg: 34px;
+  --shadow: 5px 6px 0 var(--ink);
+  --border: 3.5px solid var(--ink);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  min-height: 100vh;
+  font-family: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: var(--butter);
+  background-image: radial-gradient(rgba(31, 22, 0, .13) 1.6px, transparent 1.7px);
+  background-size: 22px 22px;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Bentuk organik di latar */
+.blob {
+  position: fixed;
+  z-index: 0;
+  border: var(--border);
+  pointer-events: none;
+}
+.blob-1 {
+  width: 260px; height: 240px; top: -70px; right: -80px;
+  background: var(--mustard);
+  border-radius: 62% 38% 55% 45% / 48% 58% 42% 52%;
+}
+.blob-2 {
+  width: 200px; height: 190px; bottom: 6%; left: -90px;
+  background: var(--lemon);
+  border-radius: 40% 60% 35% 65% / 60% 40% 60% 40%;
+}
+.blob-3 {
+  width: 120px; height: 120px; bottom: -40px; right: 8%;
+  background: var(--cream);
+  border-radius: 50%;
+}
+
+.page {
+  position: relative;
+  z-index: 1;
+  width: min(100% - 40px, 460px);
+  margin-inline: auto;
+  padding: 52px 0 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 34px;
+}
+
+/* Profil */
+.profile { text-align: center; }
+
+.avatar {
+  width: 148px; height: 148px;
+  margin: 0 auto 20px;
+  border: var(--border);
+  border-radius: 58% 42% 52% 48% / 46% 54% 46% 54%;
+  background: var(--cream);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+.avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.name {
+  font-family: "Bricolage Grotesque", "Figtree", system-ui, sans-serif;
+  font-weight: 800;
+  font-size: 3.2rem;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--cream);
+  -webkit-text-stroke: 2.5px var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 4px 4px 0 var(--ink);
+}
+
+/* Username + centang biru */
+.name-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 14px;
+}
+
+.username {
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: .01em;
+}
+
+.badge {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  overflow: visible;
+  filter: drop-shadow(2px 2px 0 var(--ink));
+}
+
+.badge-shape {
+  fill: #2f6fed;
+  stroke: var(--ink);
+  stroke-width: 1;
+  stroke-linejoin: round;
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: badgeSpinIn .6s cubic-bezier(.34, 1.4, .64, 1) .55s forwards,
+             wiggle 4.5s ease-in-out 1.4s infinite;
+}
+
+.badge-check {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 12;
+  stroke-dashoffset: 12;
+  animation: badgeCheckIn .3s ease 1s forwards;
+}
+
+@keyframes badgeSpinIn {
+  0%   { opacity: 0; transform: rotate(-220deg) scale(.2); }
+  70%  { opacity: 1; }
+  100% { opacity: 1; transform: rotate(0) scale(1); }
+}
+@keyframes badgeCheckIn { to { stroke-dashoffset: 0; } }
+@keyframes wiggle {
+  0%, 85%, 100% { transform: rotate(0); }
+  90% { transform: rotate(-8deg); }
+  95% { transform: rotate(8deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .badge-shape, .badge-check { animation: none; opacity: 1; stroke-dashoffset: 0; }
+}
+
+.bio {
+  margin-top: 14px;
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+/* Kotak link, bentuknya membulat */
+.links { display: flex; flex-direction: column; gap: 20px; }
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px 16px 16px;
+  color: var(--ink);
+  text-decoration: none;
+  background: var(--cream);
+  border: var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.link-wa      { background: var(--cream);  border-radius: 38px 26px 38px 26px; }
+.link-channel { background: var(--lemon);  border-radius: 26px 38px 26px 38px; }
+.link-anime   { background: #FFC933;       border-radius: 38px 26px 38px 26px; }
+
+.link:hover  { transform: translate(-2px, -3px); box-shadow: 7px 9px 0 var(--ink); }
+.link:active { transform: translate(5px, 6px);   box-shadow: 0 0 0 var(--ink); }
+.link:focus-visible { outline: 4px solid var(--ink); outline-offset: 4px; }
+
+.icon {
+  flex: none;
+  width: 56px; height: 56px;
+  background: var(--butter);
+  border: var(--border);
+  border-radius: 50%;
+  overflow: hidden;
+}
+.link-anime .icon { background: var(--cream); }
+.icon img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+.text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.text strong {
+  font-family: "Bricolage Grotesque", "Figtree", system-ui, sans-serif;
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+.text small { font-size: .9rem; font-weight: 500; opacity: .8; }
+
+.go {
+  flex: none;
+  width: 34px; height: 34px;
+  display: grid; place-items: center;
+  font-size: 1.7rem; line-height: 1; font-weight: 800;
+  padding-bottom: 3px;
+  background: var(--ink);
+  color: var(--butter);
+  border-radius: 50%;
+}
+
+.foot { text-align: center; font-weight: 700; font-size: .85rem; }
+
+/* Satu animasi saat halaman dibuka */
+@keyframes pop {
+  0%   { opacity: 0; transform: translateY(18px) scale(.94); }
+  100% { opacity: 1; transform: none; }
+}
+.link { animation: pop .5s cubic-bezier(.3, 1.4, .5, 1) backwards; }
+.link:nth-child(2) { animation-delay: .1s; }
+.link:nth-child(3) { animation-delay: .2s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .link { animation: none; transition: none; }
+}
+
+/* ===== HP: semua dikecilkan supaya tidak kegedean ===== */
+@media (max-width: 480px) {
+  :root {
+    --radius-lg: 28px;
+    --shadow: 4px 5px 0 var(--ink);
+    --border: 3px solid var(--ink);
+  }
+
+  .page { width: min(100% - 32px, 460px); padding: 28px 0 24px; gap: 24px; }
+
+  .avatar { width: 108px; height: 108px; margin-bottom: 14px; }
+
+  .name {
+    font-size: 2.1rem;
+    -webkit-text-stroke: 2px var(--ink);
+    text-shadow: 3px 3px 0 var(--ink);
+  }
+
+  .name-row { margin-top: 10px; gap: 6px; }
+  .username { font-size: .95rem; }
+  .badge { width: 19px; height: 19px; }
+
+  .bio { margin-top: 8px; font-size: .9rem; }
+
+  .links { gap: 14px; }
+  .link { gap: 12px; padding: 11px 14px 11px 11px; }
+  .link-wa, .link-anime { border-radius: 30px 22px 30px 22px; }
+  .link-channel         { border-radius: 22px 30px 22px 30px; }
+  .link:hover  { box-shadow: 5px 7px 0 var(--ink); }
+
+  .icon { width: 46px; height: 46px; }
+  .text strong { font-size: 1rem; }
+  .text small { font-size: .76rem; }
+  .go { width: 27px; height: 27px; font-size: 1.35rem; padding-bottom: 2px; }
+
+  .foot { font-size: .78rem; }
+
+  .blob-1 { width: 170px; height: 160px; top: -60px; right: -70px; }
+  .blob-2 { width: 140px; height: 130px; left: -70px; }
+  .blob-3 { width: 80px; height: 80px; }
+}
+
+@media (max-width: 330px) {
+  .text small { display: none; }
+}

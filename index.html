@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chika Store</title>
+  <meta name="description" content="Semua link Chika Store: WhatsApp, saluran, dan web nonton anime.">
+  <meta name="theme-color" content="#FFD93B">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="images/favicon.png">
+
+  <!-- Foto profil dimuat paling awal -->
+  <link rel="preload" as="image" href="images/avatar.webp">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="blob blob-1" aria-hidden="true"></div>
+  <div class="blob blob-2" aria-hidden="true"></div>
+  <div class="blob blob-3" aria-hidden="true"></div>
+
+  <main class="page">
+    <header class="profile">
+      <div class="avatar">
+        <!-- Foto profil: images/avatar.webp (450x450). Ganti file-nya kalau mau foto lain -->
+        <img src="images/avatar.webp" alt="Foto Chika Store" width="148" height="148" fetchpriority="high" decoding="async">
+      </div>
+
+      <h1 class="name">Chika Store</h1>
+
+      <!-- Username + centang biru (verified). Hapus blok <svg> kalau tidak mau dipakai -->
+      <div class="name-row">
+        <span class="username">@chikaprst1</span>
+        <svg class="badge" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Terverifikasi">
+          <path class="badge-shape" d="M23 12l-2.44-2.79.34-3.69-3.61-.82-1.89-3.2L12 2.96 8.6 1.5 6.71 4.7 3.1 5.51l.34 3.7L1 12l2.44 2.79-.34 3.7 3.61.82L8.6 22.5l3.4-1.46 3.4 1.46 1.89-3.19 3.61-.82-.34-3.69L23 12z"/>
+          <path class="badge-check" d="M8.2 12.3 11 15l5-5.3"/>
+        </svg>
+      </div>
+
+      <p class="bio">Semua link Chika ada di sini.</p>
+    </header>
+
+    <nav class="links" aria-label="Link Chika Store">
+
+      <!-- 1. WhatsApp -->
+      <a class="link link-wa" href="https://wa.me/+6283894641570?text=Halo+bang+mau+langganan+am+Chika" target="_blank" rel="noopener">
+        <span class="icon"><img src="images/icon-wa.webp" alt="" width="56" height="56" decoding="async"></span>
+        <span class="text">
+          <strong>Order am premium</strong>
+          <small>Tanya atau order langsung</small>
+        </span>
+        <span class="go" aria-hidden="true">&rsaquo;</span>
+      </a>
+
+      <!-- 2. Saluran -->
+      <a class="link link-channel" href="https://whatsapp.com/channel/0029VbDhiqKGZNCjwWzzn12G" target="_blank" rel="noopener">
+        <span class="icon"><img src="images/icon-channel.webp" alt="" width="56" height="56" decoding="async"></span>
+        <span class="text">
+          <strong>Saluran HiyokaXD</strong>
+          <small>Info dan update terbaru</small>
+        </span>
+        <span class="go" aria-hidden="true">&rsaquo;</span>
+      </a>
+
+      <!-- 3. Web nonton anime -->
+      <a class="link link-anime" href="https://animedesu.web.id" target="_blank" rel="noopener">
+        <span class="icon"><img src="images/icon-anime.webp" alt="" width="56" height="56" decoding="async"></span>
+        <span class="text">
+          <strong>App nonton Anime</strong>
+          <small>Streaming sub Indo gratis <br>by hiyori senpaii</small>
+        </span>
+        <span class="go" aria-hidden="true">&rsaquo;</span>
+      </a>
+
+    </nav>
+
+    <footer class="foot">&copy; <span id="year">2026</span> Chika Store</footer>
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
